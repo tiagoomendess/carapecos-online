@@ -183,7 +183,11 @@
 					id="publishedAt"
 					name="publishedAt"
 					type="datetime-local"
-					value={initial?.publishedAt ? toLisbonInput(initial.publishedAt) : ''}
+					value={initial
+						? initial.publishedAt
+							? toLisbonInput(initial.publishedAt)
+							: ''
+						: toLisbonInput(new Date())}
 					color={errors.publishedAt ? 'red' : undefined}
 				/>
 				<Helper class="mt-1" color={errors.publishedAt ? 'red' : undefined}>

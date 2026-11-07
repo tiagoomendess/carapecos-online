@@ -84,44 +84,50 @@
 
 <div class="min-h-dvh bg-gray-50 dark:bg-gray-900">
 	{#if data.user}
-		<!-- Sticky top bar: brand, signed-in user, logout. Nav items live in the sidebar. -->
-		<Navbar
-			fluid
-			class="sticky top-0 z-[60] h-16 border-b border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800"
-		>
-			<div class="flex items-center gap-2">
-				<button
-					type="button"
-					class="inline-flex items-center rounded-lg text-sm text-gray-500 hover:bg-gray-100 focus:ring-2 focus:ring-gray-200 focus:outline-hidden md:hidden dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600"
-					onclick={() => (sidebarOpen = !sidebarOpen)}
-					aria-expanded={sidebarOpen}
-					aria-controls="admin-sidebar"
-					aria-label={m.admin_menu()}
-				>
-					<svg class="m-2 h-6 w-6" aria-hidden="true" fill="currentColor" viewBox="0 0 20 20">
-						<path
-							clip-rule="evenodd"
-							fill-rule="evenodd"
-							d="M2 4.75A.75.75 0 012.75 4h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 4.75zm0 10.5a.75.75 0 01.75-.75h7.5a.75.75 0 010 1.5h-7.5a.75.75 0 01-.75-.75zM2 10a.75.75 0 01.75-.75h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 10z"
-						></path>
-					</svg>
-				</button>
-				<NavBrand href="/admin">
-					<img src="/logo-128.webp" alt="" class="me-2 size-8" />
-					<span class="text-lg font-semibold whitespace-nowrap dark:text-white">
-						{m.admin_title()}
+		<!--
+			Sticky top bar: brand, signed-in user, logout. Nav items live in the sidebar.
+			Flowbite puts `class` on a div inside its own <nav>, which is only as tall
+			as the bar, so sticky goes on this wrapper instead.
+		-->
+		<header class="sticky top-0 z-[60]">
+			<Navbar
+				fluid
+				class="h-16 border-b border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800"
+			>
+				<div class="flex items-center gap-2">
+					<button
+						type="button"
+						class="inline-flex items-center rounded-lg text-sm text-gray-500 hover:bg-gray-100 focus:ring-2 focus:ring-gray-200 focus:outline-hidden md:hidden dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600"
+						onclick={() => (sidebarOpen = !sidebarOpen)}
+						aria-expanded={sidebarOpen}
+						aria-controls="admin-sidebar"
+						aria-label={m.admin_menu()}
+					>
+						<svg class="m-2 h-6 w-6" aria-hidden="true" fill="currentColor" viewBox="0 0 20 20">
+							<path
+								clip-rule="evenodd"
+								fill-rule="evenodd"
+								d="M2 4.75A.75.75 0 012.75 4h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 4.75zm0 10.5a.75.75 0 01.75-.75h7.5a.75.75 0 010 1.5h-7.5a.75.75 0 01-.75-.75zM2 10a.75.75 0 01.75-.75h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 10z"
+							></path>
+						</svg>
+					</button>
+					<NavBrand href="/admin">
+						<img src="/logo-128.webp" alt="" class="me-2 size-8" />
+						<span class="text-lg font-semibold whitespace-nowrap dark:text-white">
+							{m.admin_title()}
+						</span>
+					</NavBrand>
+				</div>
+				<form method="post" action="/admin/logout" class="flex items-center gap-3">
+					<span class="hidden text-sm text-gray-600 sm:inline dark:text-gray-300">
+						{data.user.name}
+						<span class="text-gray-400">·</span>
+						{data.user.role === 'admin' ? m.admin_role_admin() : m.admin_role_editor()}
 					</span>
-				</NavBrand>
-			</div>
-			<form method="post" action="/admin/logout" class="flex items-center gap-3">
-				<span class="hidden text-sm text-gray-600 sm:inline dark:text-gray-300">
-					{data.user.name}
-					<span class="text-gray-400">·</span>
-					{data.user.role === 'admin' ? m.admin_role_admin() : m.admin_role_editor()}
-				</span>
-				<Button type="submit" size="sm" color="alternative">{m.admin_logout()}</Button>
-			</form>
-		</Navbar>
+					<Button type="submit" size="sm" color="alternative">{m.admin_logout()}</Button>
+				</form>
+			</Navbar>
+		</header>
 
 		<!--
 			Flowbite's Sidebar only mounts after it measures the viewport, so it is
